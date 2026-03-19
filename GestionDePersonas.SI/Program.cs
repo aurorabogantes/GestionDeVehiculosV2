@@ -24,8 +24,6 @@ builder.Services.AddDbContext<GestionDePersonas.DA.DBContexto>(options =>
 
 builder.Services.AddScoped<GestionDePersonas.BL.IVehiculoRepository, GestionDePersonas.DA.VehiculoRepository>();
 builder.Services.AddScoped<GestionDePersonas.BL.IAdministradorDeVehiculos, GestionDePersonas.BL.AdministradorDeVehiculos>();
-builder.Services.AddScoped<GestionDePersonas.BL.ICarroRepository, GestionDePersonas.DA.CarroRepository>();
-builder.Services.AddScoped<GestionDePersonas.BL.IAdministradorDeCarros, GestionDePersonas.BL.AdministradorDeCarros>();
 
 
 

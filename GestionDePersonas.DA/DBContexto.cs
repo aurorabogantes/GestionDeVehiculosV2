@@ -10,8 +10,6 @@ namespace GestionDePersonas.DA
 
         public DbSet<Model.Vehiculo> Vehiculos { get; set; }
 
-        public DbSet<Model.Carro> Carros { get; set; }
-
 
     }
 
