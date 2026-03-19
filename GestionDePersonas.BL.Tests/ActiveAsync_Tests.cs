@@ -2,7 +2,7 @@ using Moq;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace GestionDePersonas.BL.AdministradorDePersonas_Tests;
+namespace GestionDePersonas.BL.AdministradorDeVehiculos_Tests;
 public class ActiveAsync_Tests
 {
     [Fact]
@@ -10,8 +10,8 @@ public class ActiveAsync_Tests
     [Trait("Escenario", "IdValido")]
     public async Task ActiveAsync_IdValido_LlamaActivarAsync()
     {
-        var repoMock = new Mock<IPersonaRepository>();
-        var admin = new AdministradorDePersonas(repoMock.Object);
+        var repoMock = new Mock<IVehiculoRepository>();
+        var admin = new AdministradorDeVehiculos(repoMock.Object);
 
         await admin.ActiveAsync(1);
 
@@ -23,9 +23,9 @@ public class ActiveAsync_Tests
     [Trait("Escenario", "RepoLanzaExcepcion")]
     public async Task ActiveAsync_RepoLanzaExcepcion_PropagaExcepcion()
     {
-        var repoMock = new Mock<IPersonaRepository>();
+        var repoMock = new Mock<IVehiculoRepository>();
         repoMock.Setup(r => r.ActivarAsync(It.IsAny<int>())).ThrowsAsync(new System.Exception("Error"));
-        var admin = new AdministradorDePersonas(repoMock.Object);
+        var admin = new AdministradorDeVehiculos(repoMock.Object);
 
         await Assert.ThrowsAsync<System.Exception>(() => admin.ActiveAsync(1));
     }

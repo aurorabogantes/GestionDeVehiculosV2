@@ -3,7 +3,7 @@ using Moq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xunit;
-namespace GestionDePersonas.BL.AdministradorDePersonas_Tests;
+namespace GestionDePersonas.BL.AdministradorDeVehiculos_Tests;
 public class ObtengaLaListaDeInActivosAsync_Tests
 {
     [Fact]
@@ -11,11 +11,11 @@ public class ObtengaLaListaDeInActivosAsync_Tests
     [Trait("Escenario", "RepoRetornaLista")]
     public async Task ObtengaLaListaDeInActivosAsync_RepoRetornaLista_RetornaMismaLista()
     {
-        var repoMock = new Mock<IPersonaRepository>();
-        var listaEsperada = new List<Persona> { new Persona { Estado = Estado.InActivo } };
+        var repoMock = new Mock<IVehiculoRepository>();
+        var listaEsperada = new List<Vehiculo> { new Vehiculo { Estado = Estado.InActivo } };
         repoMock.Setup(r => r.ObtenerInActivosAsync()).ReturnsAsync(listaEsperada);
 
-        var admin = new AdministradorDePersonas(repoMock.Object);
+        var admin = new AdministradorDeVehiculos(repoMock.Object);
 
         var resultado = await admin.ObtengaLaListaDeInActivosAsync();
 
@@ -27,10 +27,10 @@ public class ObtengaLaListaDeInActivosAsync_Tests
     [Trait("Escenario", "RepoRetornaNull")]
     public async Task ObtengaLaListaDeInActivosAsync_RepoRetornaNull_RetornaNull()
     {
-        var repoMock = new Mock<IPersonaRepository>();
-        repoMock.Setup(r => r.ObtenerInActivosAsync()).ReturnsAsync((IEnumerable<Persona>?)null);
+        var repoMock = new Mock<IVehiculoRepository>();
+        repoMock.Setup(r => r.ObtenerInActivosAsync()).ReturnsAsync((IEnumerable<Vehiculo>?)null);
 
-        var admin = new AdministradorDePersonas(repoMock.Object);
+        var admin = new AdministradorDeVehiculos(repoMock.Object);
 
         var resultado = await admin.ObtengaLaListaDeInActivosAsync();
 

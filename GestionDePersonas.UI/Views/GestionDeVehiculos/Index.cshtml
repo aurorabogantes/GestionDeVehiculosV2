@@ -1,18 +1,18 @@
-﻿@model IEnumerable<GestionDePersonas.Model.Persona>
+@model IEnumerable<GestionDePersonas.Model.Vehiculo>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1>Lista de Personas</h1>
+<h1>Lista de Vehículos</h1>
 
 <p>
     <a asp-action="Create" class="btn btn-success">Registrar</a>
 </p>
 
-<form asp-controller="GestionDePersonas" asp-action="Index" method="get">
+<form asp-controller="GestionDeVehiculos" asp-action="Index" method="get">
     <p>
-        Nombre: <input type="text" name="nombre" />
+        Placa: <input type="text" name="placa" />
         <input type="submit" value="Filtrar" />
     </p>
 </form>
@@ -26,10 +26,13 @@
                 @Html.DisplayNameFor(model => model.Id)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Nombre)
+                @Html.DisplayNameFor(model => model.Placa)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Apellidos)
+                @Html.DisplayNameFor(model => model.Marca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modelo)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Estado)
@@ -44,10 +47,13 @@
                 @Html.DisplayFor(modelItem => item.Id)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Nombre)
+                @Html.DisplayFor(modelItem => item.Placa)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Apellidos)
+                @Html.DisplayFor(modelItem => item.Marca)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modelo)
             </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Estado)
